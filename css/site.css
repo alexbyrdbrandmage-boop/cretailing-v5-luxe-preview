@@ -1,0 +1,657 @@
+/* ============ CREtailing — LUXE design system ============ */
+/* "Champagne gold on obsidian" — quiet luxury, cinematic, premium dark */
+
+:root{
+  --ink:#090A0C;
+  --ink-2:#0E1115;
+  --panel:#12161B;
+  --panel-2:#171C22;
+  --line:rgba(255,255,255,.09);    /* neutral white hairline (matches the brand sites) */
+  --line-2:rgba(255,255,255,.16);
+  --white:#F5F8FC;                 /* cool white */
+  --fog:#9AA4B2;                   /* cool grey mid-tone */
+  --fog-2:#6C7683;                 /* darker cool grey */
+
+  /* BRAND COBALT — lead accent (token names kept; values are now brand blue) */
+  --gold:#0050A8;                  /* brand cobalt (from logo) */
+  --gold-lo:#003E86;
+  --gold-hi:#2A79E6;               /* screen-bright accent for links/glows */
+  --gold-glow:rgba(42,121,230,.55);
+  --amb:1;                         /* ambient edge-glow strength (0=off, 1=full) */
+
+  --blue:#0050A8;
+  --blue-lo:#003E86;
+  --blue-hi:#2A79E6;
+  --blue-glow:rgba(42,121,230,.55);
+
+  /* Steel-blue — quiet secondary only, used sparingly */
+  --steel:#3A4A63;
+  --steel-hi:#5A6E8C;
+
+  --paper:#EEF1F5;
+  --ink-on-paper:#0C1013;
+
+  --maxw:1240px;
+  --pad:clamp(20px,5vw,64px);
+  --r:14px;
+
+  --fdisplay:"Archivo",system-ui,sans-serif;
+  --fbody:"Archivo",system-ui,sans-serif;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;background:#06070A}
+body{
+  margin:0;background:transparent;color:var(--white);
+  font-family:var(--fbody);font-size:17px;line-height:1.6;
+  font-weight:400;letter-spacing:.005em;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  overflow-x:hidden;
+}
+/* ---------- ambient atmosphere: soft color glows at the page EDGES so the sides
+   pop and the near-black center still reads clean. One fixed layer behind everything.
+   Dial the whole thing with --amb (0 = off, 1 = full). ---------- */
+/* soft ambient edge glow (v1) — sways in/out + a brighter crest travels up/down */
+@property --lgx{syntax:'<length-percentage>';inherits:false;initial-value:-6%}
+@property --lgy{syntax:'<length-percentage>';inherits:false;initial-value:46%}
+@property --lgy2{syntax:'<length-percentage>';inherits:false;initial-value:20%}
+@property --rgx{syntax:'<length-percentage>';inherits:false;initial-value:106%}
+@property --rgy{syntax:'<length-percentage>';inherits:false;initial-value:54%}
+@property --rgy2{syntax:'<length-percentage>';inherits:false;initial-value:80%}
+@keyframes glowSwayL{0%{--lgx:-7%;--lgy:40%}25%{--lgx:-4%}50%{--lgx:-8%;--lgy:58%}75%{--lgx:-3.5%}100%{--lgx:-7%;--lgy:40%}}
+@keyframes glowSwayR{0%{--rgx:107%;--rgy:60%}25%{--rgx:104%}50%{--rgx:108%;--rgy:42%}75%{--rgx:103.5%}100%{--rgx:107%;--rgy:60%}}
+@keyframes glowCrestL{0%{--lgy2:12%}50%{--lgy2:88%}100%{--lgy2:12%}}
+@keyframes glowCrestR{0%{--rgy2:88%}50%{--rgy2:12%}100%{--rgy2:88%}}
+body::before{
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  opacity:var(--amb,1);
+  animation:
+    glowSwayL 15s ease-in-out infinite,
+    glowSwayR 19s ease-in-out infinite,
+    glowCrestL 11s ease-in-out infinite,
+    glowCrestR 13s ease-in-out infinite;
+  background:
+    /* soft LEFT edge glow (sways) */
+    radial-gradient(22vw 98vh at var(--lgx) var(--lgy), rgba(42,121,230,.55), rgba(42,121,230,.13) 46%, transparent 68%),
+    /* LEFT traveling crest */
+    radial-gradient(12vw 26vh at var(--lgx) var(--lgy2), rgba(42,121,230,.42), rgba(42,121,230,.10) 50%, transparent 72%),
+    /* soft RIGHT edge glow (sways) */
+    radial-gradient(21vw 94vh at var(--rgx) var(--rgy), rgba(22,196,224,.47), rgba(22,196,224,.10) 48%, transparent 68%),
+    /* RIGHT traveling crest */
+    radial-gradient(12vw 26vh at var(--rgx) var(--rgy2), rgba(22,196,224,.40), rgba(22,196,224,.09) 50%, transparent 72%),
+    /* (corner accent pops removed — the asymmetric bottom-left cobalt pop was bleeding
+       glow over the band's black left edge while the right stayed hard black.) */
+    #06070A;
+}
+@media (prefers-reduced-motion:reduce){body::before{animation:none}}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit}
+::selection{background:var(--gold);color:#fff}
+
+/* ---------- type ---------- */
+h1,h2,h3,h4{font-family:var(--fdisplay);font-weight:700;line-height:1.02;
+  letter-spacing:-.02em;margin:0}
+.display{font-size:clamp(2.4rem,6.2vw,5.4rem);font-weight:800;line-height:1.0;letter-spacing:-.03em}
+.h2{font-size:clamp(2rem,4.6vw,3.5rem);letter-spacing:-.025em}
+.h3{font-size:clamp(1.35rem,2.4vw,1.9rem);letter-spacing:-.02em}
+.eyebrow{font-family:var(--fbody);font-weight:600;font-size:.78rem;letter-spacing:.24em;
+  text-transform:uppercase;color:var(--gold-hi);display:inline-flex;align-items:center;gap:.6em}
+.eyebrow::before{content:"";width:26px;height:1px;background:var(--gold-hi);opacity:.85}
+.lead{font-size:clamp(1.05rem,1.5vw,1.32rem);color:var(--fog);line-height:1.55;max-width:60ch}
+.muted{color:var(--fog)}
+.ital{font-style:normal;font-family:var(--fdisplay);font-weight:800}
+.accent{color:var(--gold-hi)}
+
+/* ---------- layout ---------- */
+.wrap{max-width:var(--maxw);margin:0 auto;padding-left:var(--pad);padding-right:var(--pad)}
+section{position:relative}
+.band{padding:clamp(72px,11vw,150px) 0}
+.band-tight{padding:clamp(48px,7vw,90px) 0}
+/* rule uses gold hairline */
+.rule{height:1px;background:var(--line);border:0;margin:0}
+.grid{display:grid;gap:clamp(20px,3vw,40px)}
+
+/* .paper bands: convert to a dark warm panel — not light — to match luxe theme */
+/* translucent blue so the ambient glow bleeds THROUGH the band (not a solid slab),
+   and faded left/right edges so the sides dissolve into the glow instead of cutting a hard line */
+.paper{background:linear-gradient(180deg,rgba(20,48,108,.56),rgba(14,36,86,.58));color:var(--white)}
+.paper .lead,.paper .muted{color:var(--fog)}
+.paper .eyebrow{color:var(--gold-hi)}
+.paper .eyebrow::before{background:var(--gold-hi)}
+.paper .rule{background:var(--line)}
+/* h2/h3 inside .paper keep white */
+.paper h2,.paper h3,.paper h4{color:var(--white)}
+
+/* ---------- CURVED SECTION DIVIDERS (luxe two-tone: ink ↔ panel-2) ---------- */
+/* .band.paper sits on --panel-2 (#1A1A20); surrounding .band sections sit on --ink (#0A0A0B).
+   Pseudo-elements place an SVG wave whose fill = the adjacent section color so the edge
+   curves and fades instead of cutting straight. A low-opacity gold stroke along the wave
+   adds the champagne hairline for the luxe feel.
+   The wave height is 56px with 1–2px overlap to eliminate any hairline seam at 1x screens. */
+.band.paper{
+  position:relative;
+  /* extra vertical breathing room for the wave overhangs */
+  padding-top:clamp(96px,13vw,168px);
+  padding-bottom:clamp(96px,13vw,168px);
+  overflow:visible
+}
+/* Top wave: ink (#0A0A0B) shape curves down over top of the lifted panel */
+.band.paper::before{
+  content:"";
+  position:absolute;top:-2px;left:0;right:0;height:58px;z-index:2;pointer-events:none;
+  /* fill = --ink #0A0A0B */
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 58' preserveAspectRatio='none'%3E%3Cpath fill='%230A0A0B' d='M0,0 C360,58 1080,0 1440,44 L1440,0 Z'/%3E%3Cpath fill='none' stroke='%232A79E6' stroke-opacity='.18' stroke-width='1.2' d='M0,0 C360,58 1080,0 1440,44'/%3E%3C/svg%3E");
+  background-size:100% 100%;background-repeat:no-repeat
+}
+/* Bottom wave: ink (#0A0A0B) shape curves up under the bottom of the lifted panel */
+.band.paper::after{
+  content:"";
+  position:absolute;bottom:-2px;left:0;right:0;height:58px;z-index:2;pointer-events:none;
+  /* fill = --ink #0A0A0B */
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 58' preserveAspectRatio='none'%3E%3Cpath fill='%230A0A0B' d='M0,44 C360,0 1080,58 1440,14 L1440,58 L0,58 Z'/%3E%3Cpath fill='none' stroke='%232A79E6' stroke-opacity='.18' stroke-width='1.2' d='M0,44 C360,0 1080,58 1440,14'/%3E%3C/svg%3E");
+  background-size:100% 100%;background-repeat:no-repeat
+}
+/* keep section content above the wave overlays */
+.band.paper > .wrap{position:relative;z-index:3}
+
+/* ---------- buttons — gold fill / gold outline ---------- */
+.btn{display:inline-flex;align-items:center;gap:.6em;padding:1.02em 1.7em;border-radius:100px;
+  font-weight:600;font-size:.98rem;letter-spacing:.01em;cursor:pointer;border:1px solid transparent;
+  transition:transform .35s cubic-bezier(.2,.7,.2,1),background .3s,color .3s,border-color .3s,box-shadow .3s;
+  will-change:transform}
+.btn:hover{transform:translateY(-2px)}
+/* primary: gold fill, dark text */
+.btn-primary{background:var(--gold);color:#fff;box-shadow:0 8px 32px -12px var(--gold-glow)}
+.btn-primary:hover{background:var(--gold-hi);box-shadow:0 10px 36px -10px var(--gold-glow)}
+/* ghost: gold outline, white text */
+.btn-ghost{background:transparent;color:var(--white);border-color:rgba(42,121,230,.40)}
+.btn-ghost:hover{border-color:var(--gold);background:rgba(42,121,230,.07)}
+.btn-lg{padding:1.15em 2.1em;font-size:1.05rem}
+/* ghost inside .paper — same gold outline treatment (already dark bg now) */
+.paper .btn-ghost{color:var(--white);border-color:rgba(42,121,230,.40)}
+.paper .btn-ghost:hover{border-color:var(--gold);background:rgba(42,121,230,.07)}
+.btn .arw{transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.btn:hover .arw{transform:translateX(4px)}
+
+/* ---------- header ---------- */
+/* floating dark-glass pill — obsidian base with champagne-logo chip */
+.hdr{position:fixed;top:0;left:0;right:0;z-index:60;padding-top:18px;
+  transition:transform .5s cubic-bezier(.4,0,.2,1),padding .4s}
+.hdr.hide{transform:translateY(-165%)}
+.hdr .wrap{display:block}
+/* dark glass pill — obsidian + gold hairline ring */
+.hdr-pill{display:flex;align-items:stretch;height:62px;
+  background:rgba(14,14,16,.72);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border:1px solid rgba(42,121,230,.30);
+  border-radius:100px;overflow:visible;
+  box-shadow:0 14px 40px -16px rgba(0,0,0,.85),0 2px 8px -2px rgba(0,0,0,.50);
+  transition:box-shadow .4s}
+.hdr.scrolled{padding-top:12px}
+.hdr.scrolled .hdr-pill{box-shadow:0 10px 30px -14px rgba(0,0,0,.8),0 0 0 1px rgba(42,121,230,.22)}
+/* brand chip — champagne ivory so the cobalt logo (black "C" chevron) stays crisp */
+.brand-tab{display:flex;align-items:center;padding:8px 20px;margin:0 0 0 16px;
+  background:#EEF1F5;border:1px solid rgba(42,121,230,.35);border-radius:100px;
+  align-self:center}
+.brand-tab img{height:26px;width:auto}
+/* nav on the dark pill — light warm text */
+.hdr-pill .nav{display:flex;align-items:center;gap:2px;margin-left:30px}
+.hdr-pill .nav a{padding:.5em .8em;font-size:.9rem;font-weight:600;color:#E6ECF3;border-radius:8px;transition:color .2s}
+.hdr-pill .nav a:hover,.hdr-pill .nav a[aria-current="page"]{color:var(--gold-hi)}
+.hdr-pill .nav-cta{display:flex;align-items:center;gap:16px;margin-left:auto;padding-right:8px}
+.hdr-pill .phone{font-size:.9rem;font-weight:700;color:#E6ECF3;display:flex;align-items:center;gap:.5em}
+.hdr-pill .phone svg{width:15px;height:15px;stroke:var(--gold)}
+/* primary btn in header — smaller gold pill */
+.hdr-pill .btn-primary{padding:.7em 1.35em;font-size:.9rem;background:var(--gold);color:#fff}
+.hdr-pill .btn-primary:hover{background:var(--gold-hi)}
+.burger{display:none;background:none;border:0;width:44px;height:44px;cursor:pointer;color:#E6ECF3;margin-left:auto;margin-right:6px}
+.burger svg{width:26px;height:26px}
+
+/* mobile menu — dark obsidian overlay */
+.mnav{position:fixed;inset:0;z-index:55;background:rgba(10,10,11,.97);backdrop-filter:blur(10px);
+  display:flex;flex-direction:column;justify-content:center;padding:var(--pad);
+  transform:translateY(-100%);transition:transform .5s cubic-bezier(.7,0,.2,1);visibility:hidden}
+.mnav.open{transform:translateY(0);visibility:visible}
+.mnav a{font-family:var(--fdisplay);font-weight:700;font-size:clamp(1.8rem,7vw,2.6rem);
+  padding:.18em 0;letter-spacing:-.02em;color:var(--fog)}
+.mnav a:hover{color:var(--gold-hi)}
+.mnav .mfoot{margin-top:36px;color:var(--fog-2);font-size:1rem}
+
+/* ---------- hero ---------- */
+/* hero sized so the services marquee (~70px) sits right at the bottom of the first screen, not floating high */
+.hero{position:relative;min-height:calc(100svh - 76px);display:flex;align-items:center;overflow:hidden;isolation:isolate;background:var(--ink)}
+.hero-media{position:absolute;inset:-3%;z-index:-2;will-change:transform;transform:translate3d(0,0,0);background:#050506}
+.hero-media img{width:100%;height:100%;object-fit:cover;object-position:center 34%;image-rendering:auto;
+  transform:scale(1.02);animation:kenburns 32s ease-in-out infinite alternate}
+@keyframes kenburns{
+  from{transform:scale(1.02) translate3d(0,0,0)}
+  to{transform:scale(1.06) translate3d(-1%,-.8%,0)}}
+/* richer obsidian scrim — removes the old cobalt radial */
+.hero-scrim{position:absolute;inset:0;z-index:-1;
+  background:
+    linear-gradient(180deg,rgba(10,10,11,.65) 0%,rgba(10,10,11,.18) 28%,rgba(10,10,11,.62) 60%,var(--ink) 99%),
+    radial-gradient(120% 90% at 12% 92%,rgba(42,121,230,.12),transparent 58%)}
+/* cinematic vignette — soft spotlight from top-center */
+.hero-grain{position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(130% 120% at 50% 42%,transparent 52%,rgba(5,5,6,.60) 100%),
+    radial-gradient(70% 60% at 50% 0%,rgba(42,121,230,.05),transparent 70%)}
+.hero-grain::after{content:"";position:absolute;inset:0;opacity:.04;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E")}
+@media (prefers-reduced-motion:reduce){.hero-media img{animation:none;transform:scale(1.01)}}
+.hero .wrap{width:100%;padding-bottom:clamp(28px,4vh,56px);padding-top:clamp(96px,12vh,132px)}
+.hero .display{max-width:16ch}
+.hero .display .ln{display:block;overflow:hidden}
+.hero .display .ln>span{display:block}
+.hero-sub{margin-top:26px;max-width:52ch}
+.hero-cta{margin-top:38px;display:flex;gap:14px;flex-wrap:wrap}
+.hero-meta{margin-top:52px;display:flex;gap:34px;flex-wrap:wrap;align-items:center;
+  padding-top:26px;border-top:1px solid var(--line)}
+.hero-meta .m{display:flex;flex-direction:column;gap:2px}
+.hero-meta .m b{font-family:var(--fdisplay);font-size:1.7rem;font-weight:700;letter-spacing:-.02em;color:var(--white)}
+.hero-meta .m span{font-size:.82rem;color:var(--fog);letter-spacing:.04em}
+.scroll-hint{position:absolute;right:var(--pad);bottom:34px;z-index:2;writing-mode:vertical-rl;
+  font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--fog-2);display:flex;align-items:center;gap:12px}
+.scroll-hint::after{content:"";width:1px;height:46px;background:linear-gradient(var(--gold),transparent)}
+
+/* ---------- marquee strip ---------- */
+.strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--ink-2);
+  overflow:hidden;padding:20px 0}
+.strip .track{display:flex;white-space:nowrap;width:max-content;animation:marq 40s linear infinite}
+/* each group tiles seamlessly (identical width + matching trailing gap); 4 groups → -25% = exactly one group, no seam, always wider than the viewport */
+.strip .mgroup{display:flex;gap:56px;padding-right:56px;flex:none}
+.strip span{font-family:var(--fdisplay);font-weight:600;font-size:1.05rem;letter-spacing:.02em;
+  color:var(--fog);display:inline-flex;align-items:center;gap:56px}
+/* gold diamond divider */
+.strip span::after{content:"◆";color:var(--gold);font-size:.65rem;opacity:.7}
+@keyframes marq{to{transform:translateX(-25%)}}
+@media (prefers-reduced-motion:reduce){.strip .track{animation:none}}
+
+/* ---------- section head ---------- */
+.shead{display:flex;justify-content:space-between;align-items:flex-start;gap:30px;flex-wrap:wrap;margin-bottom:clamp(38px,5vw,66px)}
+.shead .lead{margin-top:16px}
+.shead-l{max-width:none}
+/* when the section head is side-by-side (wide screens), drop the lead's first line down
+   to align with the HEADLINE instead of floating up at the eyebrow row */
+@media(min-width:1700px){.shead .lead{margin-top:44px}}
+
+/* ---------- tiers / pricing — dark cards with gold hairline ---------- */
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.tier{border:1px solid var(--line);border-radius:var(--r);padding:34px 30px 30px;background:var(--panel);
+  display:flex;flex-direction:column;position:relative;overflow:hidden;--mx:50%;--my:0%;
+  transition:border-color .4s,transform .4s,background .4s,box-shadow .4s}
+/* inner gold glow on hover */
+.tier::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;
+  transition:opacity .45s;background:radial-gradient(220px 220px at var(--mx) var(--my),rgba(42,121,230,.10),transparent 68%)}
+.tier:hover::before{opacity:1}
+.tier>*{position:relative;z-index:1}
+.tier:hover{border-color:var(--line-2);transform:translateY(-4px);box-shadow:0 20px 50px -20px rgba(0,0,0,.6)}
+/* featured tier: gold gradient border & warm panel */
+.tier.feat{background:linear-gradient(180deg,#16181C,var(--panel));border-color:rgba(42,121,230,.5);
+  box-shadow:0 0 0 1px rgba(42,121,230,.18),inset 0 1px 0 rgba(42,121,230,.22)}
+/* featured label tag */
+.tier .tag{position:absolute;top:-11px;left:30px;background:var(--gold);color:#fff;font-size:.68rem;
+  font-weight:700;letter-spacing:.16em;text-transform:uppercase;padding:5px 12px;border-radius:100px}
+.tier .tname{font-family:var(--fdisplay);font-weight:600;font-size:1.15rem;letter-spacing:.01em;color:var(--fog)}
+/* price: explicit white so it's always visible */
+.tier .price{font-family:var(--fdisplay);font-weight:700;font-size:3.4rem;letter-spacing:-.03em;margin:8px 0 2px;line-height:1;color:var(--white)}
+.tier .price sup{font-size:1.3rem;font-weight:600;vertical-align:.9em;color:var(--gold);margin-right:2px}
+.tier .pnote{color:var(--fog);font-size:.92rem;margin-bottom:22px}
+.tier ul{list-style:none;padding:0;margin:0 0 28px;display:flex;flex-direction:column;gap:11px}
+/* tier li: explicit off-white so text is never invisible */
+.tier li{display:flex;gap:11px;font-size:.95rem;color:#CFD6DF;line-height:1.35}
+/* check icons use gold */
+.tier li svg{width:17px;height:17px;flex:0 0 auto;stroke:var(--gold);margin-top:3px}
+.tier .btn{margin-top:auto;justify-content:center}
+/* tier ghost buttons — always white/gold on dark panel regardless of parent section */
+.tier .btn-ghost,.paper .tier .btn-ghost{color:var(--white);border-color:rgba(42,121,230,.40)}
+.tier .btn-ghost:hover,.paper .tier .btn-ghost:hover{border-color:var(--gold);background:rgba(42,121,230,.07)}
+
+/* ---------- feature list (hairline rows) ---------- */
+.flist{border-top:1px solid var(--line)}
+.frow{display:grid;grid-template-columns:64px 1fr auto;gap:28px;align-items:center;
+  padding:30px 0;border-bottom:1px solid var(--line);transition:padding-left .4s}
+.frow:hover{padding-left:10px}
+.frow .n{font-family:var(--fdisplay);font-weight:700;font-size:1.05rem;color:var(--gold-hi)}
+.frow .ft h3{font-size:1.3rem;letter-spacing:-.01em;color:var(--white)}
+.frow .ft p{margin:.4em 0 0;color:var(--fog);font-size:.98rem;max-width:60ch}
+.frow .ic svg{width:30px;height:30px;stroke:var(--fog-2);stroke-width:1.4}
+
+/* ---------- gallery ---------- */
+.gal{columns:3;column-gap:14px}
+.gal figure{margin:0 0 14px;break-inside:avoid;border-radius:12px;overflow:hidden;position:relative;background:var(--panel)}
+.gal img{width:100%;height:auto;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.gal figure:hover img{transform:scale(1.05)}
+.gal figcaption{position:absolute;left:0;right:0;bottom:0;padding:26px 16px 13px;font-size:.82rem;
+  color:#DFE4EA;background:linear-gradient(transparent,rgba(6,6,7,.88));opacity:0;transition:opacity .4s;
+  font-weight:500;letter-spacing:.02em}
+.gal figure:hover figcaption{opacity:1}
+
+/* ---------- before / after slider ---------- */
+.ba{position:relative;border-radius:14px;overflow:hidden;user-select:none;touch-action:none;
+  aspect-ratio:3/4;max-width:520px;background:var(--panel)}
+.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.ba .after{clip-path:inset(0 0 0 50%)}
+/* lbl: explicit readable white on dark bg */
+.ba .lbl{position:absolute;top:14px;font-size:.68rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+  padding:5px 11px;border-radius:100px;background:rgba(6,6,7,.75);backdrop-filter:blur(6px);z-index:3;color:var(--white)}
+.ba .lbl.b{left:14px}
+/* "After" label uses gold accent */
+.ba .lbl.a{right:14px;color:var(--gold-hi)}
+.ba .handle{position:absolute;top:0;bottom:0;left:50%;width:2px;background:var(--gold-hi);transform:translateX(-1px);z-index:2;opacity:.8}
+.ba .grip{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;
+  background:var(--gold);color:#fff;display:grid;place-items:center;box-shadow:0 6px 24px rgba(0,0,0,.5);z-index:3;cursor:ew-resize}
+.ba .grip svg{width:22px;height:22px}
+
+/* ---------- reviews — dark panels on dark .paper band ---------- */
+.quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+/* quote: explicit dark panel background and white text */
+.quote{border:1px solid var(--line);border-radius:var(--r);padding:30px;background:var(--panel);display:flex;flex-direction:column;color:var(--white)}
+/* override inline bg/color set on .paper quotes in index.html — force to dark */
+.quote[style]{background:var(--panel)!important;border-color:var(--line)!important;color:var(--white)!important}
+/* gold stars */
+.quote .stars{color:var(--gold);letter-spacing:2px;font-size:.95rem;margin-bottom:16px}
+/* quote p: explicit readable white */
+.quote p{font-size:1.05rem;line-height:1.55;margin:0 0 22px;color:var(--white)}
+.quote .who{margin-top:auto;display:flex;align-items:center;gap:12px}
+/* av badge: gold background */
+.quote .av{width:38px;height:38px;border-radius:50%;background:var(--gold);display:grid;place-items:center;
+  font-family:var(--fdisplay);font-weight:700;font-size:.95rem;color:#fff}
+/* who b and span: explicit readable */
+.quote .who b{font-size:.95rem;font-weight:600;color:var(--white)}
+.quote .who span{font-size:.82rem;color:var(--fog);display:block}
+
+/* ---------- split (image + text) ---------- */
+.split{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(30px,5vw,72px);align-items:center}
+.split.rev{direction:rtl}.split.rev>*{direction:ltr}
+.split-media{border-radius:16px;overflow:hidden;position:relative;aspect-ratio:4/5;background:var(--panel)}
+.split-media img{width:100%;height:100%;object-fit:cover}
+/* badge: glassmorphism with gold hairline */
+.split-media .badge{position:absolute;left:20px;bottom:20px;background:rgba(10,10,11,.72);backdrop-filter:blur(10px);
+  border:1px solid var(--line-2);border-radius:12px;padding:14px 18px}
+/* badge b: explicit white */
+.split-media .badge b{font-family:var(--fdisplay);font-size:1.3rem;font-weight:700;display:block;color:var(--white)}
+.split-media .badge span{font-size:.8rem;color:var(--fog)}
+
+/* ---------- CTA band — obsidian with blended edges, no hard outline ---------- */
+.cta{position:relative;overflow:hidden;border-radius:20px;padding:clamp(46px,7vw,86px);
+  /* layered gradient: warm radial spotlight + obsidian base */
+  background:
+    radial-gradient(60% 75% at 88% 8%,rgba(42,121,230,.30),rgba(42,121,230,.10) 42%,transparent 66%),
+    radial-gradient(80% 120% at 10% 90%,rgba(42,121,230,.05),transparent 55%),
+    linear-gradient(160deg,#131318 0%,#0A0A0B 100%);
+  /* soft inset gold glow replaces the hard 1px line — edge fades, not boxed */
+  box-shadow:
+    inset 0 0 0 1px rgba(42,121,230,.14),
+    inset 0 1px 0 rgba(42,121,230,.22),
+    0 0 60px -20px rgba(42,121,230,.12)}
+.cta .display{font-size:clamp(2.2rem,5.4vw,4.4rem)}
+.cta .lead{margin:20px 0 34px}
+.cta .row{display:flex;gap:14px;flex-wrap:wrap}
+/* dark logo watermark that pops against the gold corner glow (no white plate — gold shows around it) */
+.cta .glowmark{position:absolute;right:-40px;top:-40px;width:300px;height:300px;opacity:.5;pointer-events:none;filter:brightness(0) opacity(1);
+  /* feather every edge to fully transparent so the watermark has NO visible boundary/seam against the card */
+  -webkit-mask-image:radial-gradient(closest-side at 50% 50%,#000 22%,rgba(0,0,0,.5) 52%,transparent 82%);
+  mask-image:radial-gradient(closest-side at 50% 50%,#000 22%,rgba(0,0,0,.5) 52%,transparent 82%)}
+
+/* ---------- steps — dark panels on dark .paper band ---------- */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.split .steps{grid-template-columns:1fr;gap:14px}
+/* step: dark panel with gold hairline — always dark regardless of parent */
+.step{padding:28px 24px;border:1px solid var(--line);border-radius:var(--r);background:var(--panel)}
+/* step k: gold number */
+.step .k{font-family:var(--fdisplay);font-weight:700;font-size:2.4rem;color:var(--gold);line-height:1;letter-spacing:-.03em}
+/* step h3/p: explicit readable */
+.step h3{font-size:1.15rem;margin:16px 0 8px;color:var(--white)}
+.step p{color:var(--fog);font-size:.94rem;margin:0}
+
+/* ---------- forms ---------- */
+.form{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.field{display:flex;flex-direction:column;gap:8px}
+.field.full{grid-column:1/-1}
+.field label{font-size:.82rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--fog)}
+.field input,.field select,.field textarea{background:var(--panel);border:1px solid var(--line-2);border-radius:10px;
+  color:var(--white);padding:.9em 1em;font-family:inherit;font-size:1rem;transition:border-color .3s,background .3s}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--gold);background:var(--panel-2)}
+.field textarea{resize:vertical;min-height:120px}
+.tierpick{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.tierpick label{cursor:pointer;border:1px solid var(--line-2);border-radius:12px;padding:16px;text-align:center;transition:all .3s;text-transform:none;letter-spacing:0;color:var(--white)}
+.tierpick input{position:absolute;opacity:0}
+.tierpick label:has(input:checked){border-color:var(--gold);background:rgba(42,121,230,.10);color:var(--white)}
+.tierpick b{font-family:var(--fdisplay);font-size:1.5rem;display:block;color:var(--white)}
+.tierpick span{font-size:.85rem;color:var(--fog)}
+.formnote{font-size:.86rem;color:var(--fog-2)}
+.formok{display:none;text-align:center;padding:40px}
+.formok.show{display:block}
+/* confirmation check: gold circle */
+.formok .chk{width:64px;height:64px;border-radius:50%;background:var(--gold);display:grid;place-items:center;margin:0 auto 22px}
+.formok .chk svg{width:32px;height:32px;stroke:#0A0A0B;stroke-width:2.5}
+
+/* ---------- faq ---------- */
+.faq{max-width:820px;margin:0 auto}
+.qa{border-bottom:1px solid var(--line)}
+.qa summary{list-style:none;cursor:pointer;padding:26px 0;display:flex;justify-content:space-between;gap:20px;align-items:center;
+  font-family:var(--fdisplay);font-weight:700;font-size:1.18rem;letter-spacing:-.01em;color:var(--white)}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary .pm{flex:0 0 auto;width:26px;height:26px;position:relative;transition:transform .4s}
+/* plus/minus in gold */
+.qa summary .pm::before,.qa summary .pm::after{content:"";position:absolute;background:var(--gold);top:50%;left:50%;transform:translate(-50%,-50%)}
+.qa summary .pm::before{width:16px;height:2px}.qa summary .pm::after{width:2px;height:16px;transition:transform .4s}
+.qa[open] summary .pm::after{transform:translate(-50%,-50%) scaleY(0)}
+.qa .qbody{padding:0 0 26px;color:var(--fog);max-width:66ch;line-height:1.6}
+
+/* ---------- page header (interior pages) ---------- */
+.phead{padding:150px 0 clamp(46px,6vw,78px);border-bottom:1px solid var(--line);position:relative;overflow:hidden}
+/* subtle gold radial spotlight in page header */
+.phead::after{content:"";position:absolute;right:-10%;top:-40%;width:60%;height:180%;
+  background:radial-gradient(circle,rgba(42,121,230,.09),transparent 62%);pointer-events:none;
+  /* .phead is overflow:hidden, so this glow was HARD-CLIPPED at the header's bottom edge —
+     that clean cut read as a dark horizontal "black line" right where the blue band starts
+     (only on .phead pages: gallery, reviews, about, service-area, faq, city pages).
+     Fade it out BEFORE the clip point (clip lands at ~78% of this element's own height). */
+  -webkit-mask-image:linear-gradient(to bottom,#fff 0%,#fff 42%,rgba(255,255,255,.55) 58%,rgba(255,255,255,0) 72%);
+  mask-image:linear-gradient(to bottom,#fff 0%,#fff 42%,rgba(255,255,255,.55) 58%,rgba(255,255,255,0) 72%)}
+.phead .crumb{font-size:.82rem;color:var(--fog);letter-spacing:.04em;margin-bottom:22px}
+.phead .crumb a:hover{color:var(--gold-hi)}
+.phead .display{font-size:clamp(2.4rem,6vw,5rem);max-width:16ch}
+.phead .lead{margin-top:22px}
+
+/* ---------- footer — obsidian with warm cream logo chip ---------- */
+.foot{background:var(--ink-2);border-top:1px solid var(--line);padding:clamp(56px,7vw,90px) 0 34px}
+.foot-top{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px;padding-bottom:50px;border-bottom:1px solid var(--line)}
+/* brand chip: champagne ivory chip, cobalt hairline, cobalt logo (black "C" chevron) */
+.foot .brand{background:#EEF1F5;border:1px solid rgba(42,121,230,.35);border-radius:10px;padding:10px 13px;display:inline-flex;line-height:0;margin-bottom:18px}
+.foot .brand img{height:34px}
+/* foot text: explicit readable */
+.foot p{color:var(--fog);font-size:.95rem;max-width:34ch}
+.foot h4{font-family:var(--fbody);font-weight:600;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--fog-2);margin:0 0 18px}
+.foot ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:11px}
+.foot ul a{color:var(--fog);font-size:.95rem;transition:color .25s}
+.foot ul a:hover{color:var(--gold-hi)}
+.foot-bot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-top:28px;color:var(--fog-2);font-size:.85rem}
+.foot-bot .own{color:var(--fog);display:flex;align-items:center;gap:.5em}
+/* ownership icon in gold */
+.foot-bot .own svg{width:14px;height:14px;stroke:var(--gold)}
+
+/* ---------- reveal (gated under .js) ---------- */
+.js .rv{opacity:0;transform:translateY(26px)}
+.js .rv-l{opacity:0;transform:translateX(-30px)}
+.js .hrv{opacity:0;transform:translateY(18px)}
+@media (prefers-reduced-motion:reduce){.js .rv,.js .rv-l,.js .hrv{opacity:1!important;transform:none!important}}
+
+/* ---------- responsive ---------- */
+@media (min-width:1700px){ :root{ --maxw:1440px } }
+@media (max-width:1000px){
+  .foot-top{grid-template-columns:1fr 1fr}
+  .split{grid-template-columns:1fr;gap:34px}.split.rev{direction:ltr}
+  .steps{grid-template-columns:1fr 1fr}
+  .gal{columns:2}
+  /* curved dividers: scale down wave height slightly */
+  .band.paper::before,.band.paper::after{height:44px}
+}
+@media (max-width:760px){
+  body{font-size:16px}
+  .hdr-pill .nav,.hdr-pill .nav-cta{display:none}
+  /* brand-tab on mobile: reset margin/padding to sit flush inside the pill */
+  .brand-tab{margin:7px 0 7px 8px;padding:0 10px}
+  /* burger visible in dark-glass pill — inherits color:#E6ECF3 from selector above */
+  .burger{display:grid;place-items:center}
+  .tiers{grid-template-columns:1fr}
+  .quotes{grid-template-columns:1fr}
+  .form{grid-template-columns:1fr}
+  .frow{grid-template-columns:40px 1fr;gap:16px}.frow .ic{display:none}
+  .hero-meta{gap:22px}
+  .foot-top{grid-template-columns:1fr 1fr;gap:30px}
+  .gal{columns:1}
+  .tierpick{grid-template-columns:1fr}
+  /* curved dividers: shorten wave at narrow widths to avoid gaps */
+  .band.paper::before,.band.paper::after{height:34px}
+  /* ensure no horizontal overflow from waves */
+  .band.paper{overflow:hidden}
+}
+/* centering fix: at very narrow widths footer collapses to single column
+   so the brand block isn't orphaned in a 2-col grid with mismatched spans */
+@media (max-width:480px){
+  .foot-top{grid-template-columns:1fr}
+  /* hero CTA buttons stack neatly */
+  .hero-cta,.cta .row{flex-direction:column;align-items:flex-start}
+}
+
+/* ---------- toy car corner loop (fixed top-left, drives out and back, rotates cars) ---------- */
+.toycar-lane{position:relative;flex:1 1 auto;min-width:70px;align-self:center;height:38px;margin:0 16px;z-index:1;pointer-events:none;overflow:visible}
+.toycar{position:absolute;left:0;top:0;height:37.5px;width:auto;will-change:transform;
+  transform:translateX(0) scaleX(-1);
+  animation:toydrive 7s ease-in-out infinite}
+@keyframes toydrive{
+  0%   {transform:translateX(0)     scaleX(-1)}   /* parked left, facing right */
+  8%   {transform:translateX(0)     scaleX(-1)}
+  44%  {transform:translateX(var(--toy-travel,200px)) scaleX(-1)}   /* drove right, up to just before the header */
+  50%  {transform:translateX(var(--toy-travel,200px)) scaleX(1)}    /* turn around */
+  86%  {transform:translateX(0)     scaleX(1)}    /* drove back left, facing left */
+  92%  {transform:translateX(0)     scaleX(1)}
+  100% {transform:translateX(0)     scaleX(-1)}   /* turn around, ready for next car */
+}
+@media (prefers-reduced-motion:reduce){.toycar{animation:none}}
+@media (max-width:760px){.toycar-lane{display:none}}
+
+/* ============================================================
+   EXTRA LIFE — micro-interactions (cursor spotlight, card tilt,
+   magnetic buttons, scroll-reactive marquee). Cobalt-anchored.
+   All JS-gated on (pointer:fine) + not reduced-motion.
+   ============================================================ */
+.cursorglow{position:fixed;left:0;top:0;width:460px;height:460px;margin:-230px 0 0 -230px;
+  border-radius:50%;pointer-events:none;z-index:-1;opacity:0;transition:opacity .6s;
+  background:radial-gradient(circle,rgba(42,121,230,.13),rgba(42,121,230,.05) 42%,transparent 66%);
+  mix-blend-mode:screen;will-change:transform}
+.lift3d{transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s,border-color .35s;
+  transform-style:preserve-3d}
+.lift3d:hover{box-shadow:0 30px 70px -28px rgba(42,121,230,.45);border-color:rgba(42,121,230,.5)}
+.btn{transition:transform .28s cubic-bezier(.2,.7,.2,1),background .2s,box-shadow .2s,border-color .2s,color .2s}
+
+/* ---------- blue .paper backing: remove old wave dividers + retune inner boxes ---------- */
+/* the .band.paper::before/::after waves were solid ink (#0A0A0B); against the ambient
+   background they render as big black bars, so drop them — the blue panel now fades
+   softly at its top/bottom edges instead. */
+.band.paper::before,.band.paper::after{display:none}
+/* boxes inside the blue backing: deep navy cards with a cobalt edge so they pop on blue */
+.paper .step{background:rgba(6,13,30,.55);border-color:rgba(42,121,230,.32);
+  box-shadow:0 16px 36px -22px rgba(0,0,0,.72)}
+.paper .step:hover{border-color:rgba(42,121,230,.6)}
+
+/* ---------- blue .paper: keep the BENDED (wave) top/bottom edge, but as a MASK cut
+   into the panel itself so the curve is the panel's own blue (no black wave, no seam).
+   Reuses the original wave path so the shape matches what the grey boxes had. ---------- */
+.band.paper{
+  /* wave top/bottom shape INTERSECTED with a horizontal edge-fade, so the fill AND the
+     wave-edge line both dissolve at the left/right — nothing survives into the side glow. */
+  -webkit-mask:
+    linear-gradient(to right, transparent 0, #fff 20%, #fff 80%, transparent 100%) center/100% 100% no-repeat,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 58' preserveAspectRatio='none'%3E%3Cpath fill='%23fff' d='M0,0 C360,58 1080,0 1440,44 L1440,58 L0,58 Z'/%3E%3C/svg%3E") top/100% 58px no-repeat,
+    linear-gradient(#fff,#fff) center/100% calc(100% - 112px) no-repeat,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 58' preserveAspectRatio='none'%3E%3Cpath fill='%23fff' d='M0,0 L1440,0 L1440,14 C1080,58 360,0 0,44 Z'/%3E%3C/svg%3E") bottom/100% 58px no-repeat;
+  -webkit-mask-composite: source-in, source-over, source-over, source-over;
+  mask:
+    linear-gradient(to right, transparent 0, #fff 20%, #fff 80%, transparent 100%) center/100% 100% no-repeat,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 58' preserveAspectRatio='none'%3E%3Cpath fill='%23fff' d='M0,0 C360,58 1080,0 1440,44 L1440,58 L0,58 Z'/%3E%3C/svg%3E") top/100% 58px no-repeat,
+    linear-gradient(#fff,#fff) center/100% calc(100% - 112px) no-repeat,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 58' preserveAspectRatio='none'%3E%3Cpath fill='%23fff' d='M0,0 L1440,0 L1440,14 C1080,58 360,0 0,44 Z'/%3E%3C/svg%3E") bottom/100% 58px no-repeat;
+  mask-composite: intersect, add, add, add;
+}
+/* on the blue band, cobalt accents (eyebrow, map pins) go blue-on-blue — recolor them light/readable */
+.paper .eyebrow{color:#E3ECFA}
+.paper .eyebrow::before{background:#8FC7FF}
+.paper .accent{color:#8FC7FF}
+.paper .area-grid svg{stroke:#8FC7FF}
+
+/* ---------- remove the little section-divider hairlines (useless lines) ---------- */
+.rule{display:none}
+
+/* ---------- soften the blue band so NEITHER the wave edge NOR the sides show a crisp
+   outline in the ambient glow: paint the blue on a BLURRED ::before layer (content above
+   stays sharp). Kills the "outline goes into the glow" issue for good. ---------- */
+.band.paper{mask:none;-webkit-mask:none;background:transparent;position:relative;isolation:isolate}
+/* LAYER 1 — OPAQUE BLACK SIDE CURTAIN. Fully opaque at the left/right edges with NO
+   vertical feather and NO blur, so the band's black sides ALWAYS occlude the ambient
+   side-glow. That's what gives both edges the crisp solid-black border (previously the
+   feather made the corners semi-transparent, so the bright LEFT cobalt glow bled through
+   the corner while the dim RIGHT cyan glow didn't — the left/right mismatch).
+   Its colour == the page background, so its hard wave edge is invisible except as the
+   intended crisp glow cut-off. */
+.band.paper::before{
+  content:"";position:absolute;top:0;bottom:0;left:-3px;right:-3px;height:auto;width:auto;
+  z-index:0;pointer-events:none;display:block;
+  background:linear-gradient(90deg,
+    #06070A 0%, #06070A 13%,
+    rgba(6,7,10,.92) 19%, rgba(6,7,10,.62) 26%, rgba(6,7,10,.28) 33%,
+    rgba(6,7,10,0) 42%, rgba(6,7,10,0) 58%,
+    rgba(6,7,10,.28) 67%, rgba(6,7,10,.62) 74%, rgba(6,7,10,.92) 81%,
+    #06070A 87%, #06070A 100%);
+  -webkit-mask:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 58' preserveAspectRatio='none'%3E%3Cpath fill='%23fff' d='M0,0 C360,58 1080,0 1440,44 L1440,58 L0,58 Z'/%3E%3C/svg%3E") top/100% 58px no-repeat,
+    linear-gradient(#fff,#fff) center/100% calc(100% - 112px) no-repeat,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 58' preserveAspectRatio='none'%3E%3Cpath fill='%23fff' d='M0,0 L1440,0 L1440,14 C1080,58 360,0 0,44 Z'/%3E%3C/svg%3E") bottom/100% 58px no-repeat;
+  -webkit-mask-composite: source-over, source-over, source-over;
+  mask:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 58' preserveAspectRatio='none'%3E%3Cpath fill='%23fff' d='M0,0 C360,58 1080,0 1440,44 L1440,58 L0,58 Z'/%3E%3C/svg%3E") top/100% 58px no-repeat,
+    linear-gradient(#fff,#fff) center/100% calc(100% - 112px) no-repeat,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 58' preserveAspectRatio='none'%3E%3Cpath fill='%23fff' d='M0,0 L1440,0 L1440,14 C1080,58 360,0 0,44 Z'/%3E%3C/svg%3E") bottom/100% 58px no-repeat;
+  mask-composite: add, add, add;
+}
+/* LAYER 2 — the COBALT CENTRE fill. Transparent at the sides (the curtain owns those),
+   so the feather here can never thin the black edges. Vertical top/bottom feather + blur
+   keep the wave edge from cutting a hard dark line through the blue. */
+.band.paper::after{
+  content:"";position:absolute;inset:0;height:auto;width:auto;z-index:0;pointer-events:none;display:block;
+  background:linear-gradient(90deg,
+    rgba(28,92,200,0) 0%, rgba(28,92,200,0) 12%,
+    rgba(13,35,73,.30) 18%, rgba(16,47,99,.52) 23%, rgba(19,58,125,.70) 28%,
+    rgba(22,69,149,.83) 33%, rgba(25,79,170,.92) 38%, rgba(26,86,186,.97) 44%,
+    rgba(28,92,200,1) 50%,
+    rgba(26,86,186,.97) 56%, rgba(25,79,170,.92) 62%, rgba(22,69,149,.83) 67%,
+    rgba(19,58,125,.70) 72%, rgba(16,47,99,.52) 77%, rgba(13,35,73,.30) 82%,
+    rgba(28,92,200,0) 88%, rgba(28,92,200,0) 100%);
+  /* NO vertical feather here: the blue must start exactly at the wave edge, in step with
+     the black curtain. A feather delayed the blue while the curtain hit full strength
+     instantly, leaving a ~30px PURE-BLACK STRIP between the glow above and the blue below
+     — that strip is the "black line". blur(8px) alone gives the soft meet. */
+  -webkit-mask:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 58' preserveAspectRatio='none'%3E%3Cpath fill='%23fff' d='M0,0 C360,58 1080,0 1440,44 L1440,58 L0,58 Z'/%3E%3C/svg%3E") top/100% 58px no-repeat,
+    linear-gradient(#fff,#fff) center/100% calc(100% - 112px) no-repeat,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 58' preserveAspectRatio='none'%3E%3Cpath fill='%23fff' d='M0,0 L1440,0 L1440,14 C1080,58 360,0 0,44 Z'/%3E%3C/svg%3E") bottom/100% 58px no-repeat;
+  -webkit-mask-composite: source-over, source-over, source-over;
+  mask:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 58' preserveAspectRatio='none'%3E%3Cpath fill='%23fff' d='M0,0 C360,58 1080,0 1440,44 L1440,58 L0,58 Z'/%3E%3C/svg%3E") top/100% 58px no-repeat,
+    linear-gradient(#fff,#fff) center/100% calc(100% - 112px) no-repeat,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 58' preserveAspectRatio='none'%3E%3Cpath fill='%23fff' d='M0,0 L1440,0 L1440,14 C1080,58 360,0 0,44 Z'/%3E%3C/svg%3E") bottom/100% 58px no-repeat;
+  mask-composite: add, add, add;
+  filter: blur(8px);
+}
+.band.paper > .wrap{position:relative;z-index:1}
+/* stars were cobalt (blue-ish on the blue section) — make them warm gold */
+.paper .quote .stars{color:#FDB447}
+
+/* ---------- remove ALL the faint full-width grey divider hairlines (var(--line)) site-wide.
+   These are section/list dividers that read as stray lines running across the page.
+   Card / input / table-cell borders are left intact. ---------- */
+.phead,.foot,.foot-top,.strip,.hero-meta,.flist,.frow,.qa{border-top:0;border-bottom:0}
